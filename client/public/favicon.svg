@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#050706"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#mrwGrad)" stroke-width="2.5"/>
+  <path d="M13 44V20H18.5L26 32L33.5 20H39V44H34V28.5L26 40.5L18 28.5V44H13Z" fill="#FFFFFF"/>
+  <path d="M41 20H46.5L51 36.5L55 20H58L52.5 44H47L41 20Z" fill="#FF173D"/>
+  <circle cx="52" cy="14" r="3" fill="#00FF70"/>
+  <defs>
+    <linearGradient id="mrwGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00FF70"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#FF173D"/>
+    </linearGradient>
+  </defs>
+</svg>
