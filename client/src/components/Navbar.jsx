@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import Logo from './Logo';
 import { useAuth } from '../context/AuthContext';
+import { triggerResumeDownload } from '../utils/downloadResume';
 
 const NAV_ITEMS = [
   { name: 'Home', href: '#hero', icon: Home },
@@ -218,9 +219,11 @@ export default function Navbar({
             </Link>
           )}
 
-          {!collapsed && profile?.resumeUrl && (
+          {!collapsed && (
             <a
-              href={profile.resumeUrl}
+              href={profile?.resumeUrl || '/resume.pdf'}
+              download="Muhammad_Rehmat_Waleed_CV.pdf"
+              onClick={(e) => triggerResumeDownload(e, profile?.resumeUrl || '/resume.pdf')}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-zinc-200 bg-[#0B100D] hover:bg-white/5 border border-white/10 rounded-xl transition-colors"
@@ -285,17 +288,17 @@ export default function Navbar({
             </div>
 
             <div className="pt-3 border-t border-white/10 flex flex-col gap-2.5">
-              {profile?.resumeUrl && (
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 text-xs font-semibold text-white bg-[#0B100D] border border-white/10 rounded-xl"
-                >
-                  <FileText className="w-4 h-4 text-[#00FF70]" />
-                  <span>Download CV</span>
-                </a>
-              )}
+              <a
+                href={profile?.resumeUrl || '/resume.pdf'}
+                download="Muhammad_Rehmat_Waleed_CV.pdf"
+                onClick={(e) => triggerResumeDownload(e, profile?.resumeUrl || '/resume.pdf')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 py-2.5 text-xs font-semibold text-white bg-[#0B100D] border border-white/10 rounded-xl"
+              >
+                <FileText className="w-4 h-4 text-[#00FF70]" />
+                <span>Download CV</span>
+              </a>
               <a
                 href={isHomePage ? '#contact' : '/#contact'}
                 onClick={(e) => handleNavClick(e, '#contact')}

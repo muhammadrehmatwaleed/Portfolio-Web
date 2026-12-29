@@ -116,7 +116,16 @@ export default function ProfileManager() {
 
   const handleResumeUpload = async (e) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+
+    if (file.size > 3.2 * 1024 * 1024) {
+      setStatus({
+        type: 'error',
+        message: 'Resume file is too large (max 3.2 MB for serverless upload). Compress the PDF or paste a direct URL.',
+      });
+      return;
+    }
 
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -126,10 +135,14 @@ export default function ProfileManager() {
       try {
         const res = await uploadResumeFile(reader.result, file.name, 'mrw_resume');
         if (res.success && res.url) {
-          const updatedProfile = { ...profile, resumeUrl: res.url };
-          setProfile(updatedProfile);
-          await updateProfile({ resumeUrl: res.url });
-          setStatus({ type: 'success', message: 'Resume uploaded and published to your portfolio!' });
+          const updateRes = await updateProfile({ resumeUrl: res.url });
+          if (updateRes?.success) {
+            setProfile((prev) => ({ ...(prev || {}), ...(updateRes.profile || {}), resumeUrl: res.url }));
+            setStatus({ type: 'success', message: 'Resume uploaded and published to your portfolio!' });
+          } else {
+            setProfile((prev) => ({ ...(prev || {}), resumeUrl: res.url }));
+            setStatus({ type: 'error', message: updateRes?.message || 'Resume uploaded, but failed to save to profile.' });
+          }
         } else {
           setStatus({ type: 'error', message: res.message || 'Resume upload failed' });
         }

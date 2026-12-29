@@ -1,6 +1,7 @@
 import React from 'react';
 import { Download, ExternalLink, GraduationCap, MapPin } from 'lucide-react';
 import Text3D from '../components/3d/Text3D';
+import { triggerResumeDownload } from '../utils/downloadResume';
 
 export default function About({ profile }) {
   const pillars = [
@@ -19,6 +20,7 @@ export default function About({ profile }) {
   ];
 
   const name = profile?.name || 'Muhammad Rehmat Waleed';
+  const resumeUrl = profile?.resumeUrl || '/resume.pdf';
 
   return (
     <section id="about" className="relative py-28 overflow-hidden">
@@ -66,17 +68,17 @@ export default function About({ profile }) {
               </div>
 
               <div className="flex flex-wrap gap-3 pt-2 border-t border-white/10">
-                {profile?.resumeUrl && (
-                  <a
-                    href={profile.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#0B100D] hover:bg-white/5 text-white border border-white/15 hover:border-[#FF173D]/60 transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5 text-[#FF173D]" />
-                    <span>Download CV</span>
-                  </a>
-                )}
+                <a
+                  href={resumeUrl}
+                  download="Muhammad_Rehmat_Waleed_CV.pdf"
+                  onClick={(e) => triggerResumeDownload(e, resumeUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold bg-[#0B100D] hover:bg-white/5 text-white border border-white/15 hover:border-[#FF173D]/60 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#FF173D]" />
+                  <span>Download CV</span>
+                </a>
                 <a
                   href="#contact"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-black bg-[#00FF70] hover:bg-emerald-400 transition-colors"

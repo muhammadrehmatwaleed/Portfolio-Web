@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, Download, Terminal, Code2, Cpu } from 'lucide-react';
 import MagneticButton from '../components/3d/MagneticButton';
+import { triggerResumeDownload } from '../utils/downloadResume';
 
 const TYPING_ROLES = [
   'Building Digital Experiences',
@@ -138,6 +139,8 @@ export default function Hero({ profile }) {
               <MagneticButton>
                 <a
                   href={resumeUrl}
+                  download="Muhammad_Rehmat_Waleed_CV.pdf"
+                  onClick={(e) => triggerResumeDownload(e, resumeUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-[#0B100D] hover:bg-white/5 border border-white/15 hover:border-[#FF173D]/60 transition-colors"

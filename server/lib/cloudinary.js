@@ -62,6 +62,7 @@ export async function uploadDocument(dataUri, folder = 'mrw_resume', fileName = 
       {
         folder,
         resource_type: 'raw',
+        access_mode: 'public',
         public_id: `${Date.now()}_${safeName}`,
         use_filename: true,
         unique_filename: false,
