@@ -1,6 +1,6 @@
-import { connectDB } from './lib/db.js';
-import Profile from './models/Profile.js';
-import { authenticateAdmin } from './lib/auth.js';
+import { connectDB } from '../server/lib/db.js';
+import Profile from '../server/models/Profile.js';
+import { authenticateAdmin } from '../server/lib/auth.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

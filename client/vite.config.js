@@ -57,31 +57,33 @@ function localApiServerPlugin() {
           let modulePath = null;
 
           if (pathname === '/api/auth/login') {
-            modulePath = path.resolve(__dirname, '../api/auth/login.js');
+            req.query.action = 'login';
+            modulePath = path.resolve(__dirname, '../api/auth.js');
           } else if (pathname === '/api/auth/me') {
-            modulePath = path.resolve(__dirname, '../api/auth/me.js');
+            req.query.action = 'me';
+            modulePath = path.resolve(__dirname, '../api/auth.js');
           } else if (pathname === '/api/profile') {
             modulePath = path.resolve(__dirname, '../api/profile.js');
           } else if (pathname === '/api/projects' || pathname === '/api/projects/') {
-            modulePath = path.resolve(__dirname, '../api/projects/index.js');
+            modulePath = path.resolve(__dirname, '../api/projects.js');
           } else if (pathname.startsWith('/api/projects/')) {
             req.query.id = pathname.replace('/api/projects/', '').split('/')[0];
-            modulePath = path.resolve(__dirname, '../api/projects/[id].js');
+            modulePath = path.resolve(__dirname, '../api/projects.js');
           } else if (pathname === '/api/testimonials' || pathname === '/api/testimonials/') {
-            modulePath = path.resolve(__dirname, '../api/testimonials/index.js');
+            modulePath = path.resolve(__dirname, '../api/testimonials.js');
           } else if (pathname.startsWith('/api/testimonials/')) {
             req.query.id = pathname.replace('/api/testimonials/', '').split('/')[0];
-            modulePath = path.resolve(__dirname, '../api/testimonials/[id].js');
+            modulePath = path.resolve(__dirname, '../api/testimonials.js');
           } else if (pathname === '/api/services' || pathname === '/api/services/') {
-            modulePath = path.resolve(__dirname, '../api/services/index.js');
+            modulePath = path.resolve(__dirname, '../api/services.js');
           } else if (pathname.startsWith('/api/services/')) {
             req.query.id = pathname.replace('/api/services/', '').split('/')[0];
-            modulePath = path.resolve(__dirname, '../api/services/[id].js');
+            modulePath = path.resolve(__dirname, '../api/services.js');
           } else if (pathname === '/api/messages' || pathname === '/api/messages/') {
-            modulePath = path.resolve(__dirname, '../api/messages/index.js');
+            modulePath = path.resolve(__dirname, '../api/messages.js');
           } else if (pathname.startsWith('/api/messages/')) {
             req.query.id = pathname.replace('/api/messages/', '').split('/')[0];
-            modulePath = path.resolve(__dirname, '../api/messages/[id].js');
+            modulePath = path.resolve(__dirname, '../api/messages.js');
           } else if (pathname === '/api/chat') {
             modulePath = path.resolve(__dirname, '../api/chat.js');
           } else if (pathname === '/api/upload') {

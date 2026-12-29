@@ -4,6 +4,26 @@
   "outputDirectory": "client/dist",
   "rewrites": [
     {
+      "source": "/api/auth/:action",
+      "destination": "/api/auth?action=:action"
+    },
+    {
+      "source": "/api/messages/:id",
+      "destination": "/api/messages?id=:id"
+    },
+    {
+      "source": "/api/projects/:id",
+      "destination": "/api/projects?id=:id"
+    },
+    {
+      "source": "/api/services/:id",
+      "destination": "/api/services?id=:id"
+    },
+    {
+      "source": "/api/testimonials/:id",
+      "destination": "/api/testimonials?id=:id"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

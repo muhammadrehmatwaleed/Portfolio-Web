@@ -1,9 +1,9 @@
-import { connectDB } from './lib/db.js';
-import User from './models/User.js';
-import Profile from './models/Profile.js';
-import Project from './models/Project.js';
-import Testimonial from './models/Testimonial.js';
-import { hashPassword } from './lib/auth.js';
+import { connectDB } from '../server/lib/db.js';
+import User from '../server/models/User.js';
+import Profile from '../server/models/Profile.js';
+import Project from '../server/models/Project.js';
+import Testimonial from '../server/models/Testimonial.js';
+import { hashPassword } from '../server/lib/auth.js';
 
 export const initialData = {
   admin: {

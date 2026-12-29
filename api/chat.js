@@ -2,10 +2,10 @@
 // FREE TIER ONLY: gemini-1.5-flash model via @google/generative-ai SDK
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { connectDB } from './lib/db.js';
-import Profile from './models/Profile.js';
-import Project from './models/Project.js';
-import Service from './models/Service.js';
+import { connectDB } from '../server/lib/db.js';
+import Profile from '../server/models/Profile.js';
+import Project from '../server/models/Project.js';
+import Service from '../server/models/Service.js';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 

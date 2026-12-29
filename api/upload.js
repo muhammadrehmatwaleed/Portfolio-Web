@@ -1,5 +1,5 @@
-import { uploadImage, uploadDocument } from './lib/cloudinary.js';
-import { authenticateAdmin } from './lib/auth.js';
+import { uploadImage, uploadDocument } from '../server/lib/cloudinary.js';
+import { authenticateAdmin } from '../server/lib/auth.js';
 
 export const config = {
   api: {
