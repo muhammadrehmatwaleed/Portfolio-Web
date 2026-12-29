@@ -133,23 +133,42 @@ export default function ProfileManager() {
       setUploadingResume(true);
       setStatus({ type: '', message: '' });
       try {
-        const res = await uploadResumeFile(reader.result, file.name, 'mrw_resume');
-        if (res.success && res.url) {
-          const updateRes = await updateProfile({ resumeUrl: res.url });
-          if (updateRes?.success) {
-            setProfile((prev) => ({ ...(prev || {}), ...(updateRes.profile || {}), resumeUrl: res.url }));
-            setStatus({ type: 'success', message: 'Resume uploaded and published to your portfolio!' });
-          } else {
-            setProfile((prev) => ({ ...(prev || {}), resumeUrl: res.url }));
-            setStatus({ type: 'error', message: updateRes?.message || 'Resume uploaded, but failed to save to profile.' });
+        // Also attempt Cloudinary backup upload if configured, without blocking MongoDB publish
+        let cloudinaryUrl = '';
+        try {
+          const uploadRes = await uploadResumeFile(reader.result, file.name, 'mrw_resume');
+          if (uploadRes?.success && uploadRes.url) {
+            cloudinaryUrl = uploadRes.url;
           }
+        } catch {
+          // Non-fatal: direct MongoDB resumeData serves /api/profile?download=cv reliably
+        }
+
+        const updateRes = await updateProfile({
+          resumeUrl: '/api/profile?download=cv',
+          resumeData: reader.result,
+          resumeFileName: file.name,
+        });
+
+        if (updateRes?.success) {
+          setProfile((prev) => ({
+            ...(prev || {}),
+            ...(updateRes.profile || {}),
+            resumeUrl: '/api/profile?download=cv',
+          }));
+          setStatus({
+            type: 'success',
+            message: cloudinaryUrl
+              ? 'Resume uploaded and published to your portfolio!'
+              : 'Resume saved and published to your portfolio!',
+          });
         } else {
-          setStatus({ type: 'error', message: res.message || 'Resume upload failed' });
+          setStatus({ type: 'error', message: updateRes?.message || 'Failed to save resume to profile.' });
         }
       } catch (err) {
         setStatus({
           type: 'error',
-          message: err.response?.data?.message || 'Failed to upload resume. Verify Cloudinary credentials.',
+          message: err.response?.data?.message || 'Failed to upload resume.',
         });
       } finally {
         setUploadingResume(false);

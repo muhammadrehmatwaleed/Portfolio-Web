@@ -34,6 +34,14 @@ const ProfileSchema = new mongoose.Schema(
       type: String,
       default: '/resume.pdf',
     },
+    resumeData: {
+      type: String,
+      default: '',
+    },
+    resumeFileName: {
+      type: String,
+      default: 'Muhammad_Rehmat_Waleed_CV.pdf',
+    },
     availableForHire: {
       type: Boolean,
       default: true,
